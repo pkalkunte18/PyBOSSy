@@ -1,0 +1,27 @@
+file,rows,days,description,what_it_tests
+00_baseline_normal.csv,2016,7.0,Plausible diurnal DA with heavy-tailed RT noise. Control case.,Runs normally; synthetic stats close to input.
+01_constant_all.csv,2016,7.0,DA = RT = $25 at every step of every day.,Zero variance in both blocks: s_a = s_e = 0 (divide by zero).
+02_constant_zero.csv,2016,7.0,All prices exactly $0.,"Same as 01, plus percentile clip bounds are both 0."
+03_constant_da_varying_rt.csv,2016,7.0,DA fixed at $25; RT varies around it.,s_a = 0 (DA block degenerate); error block is fine.
+04_rt_equals_da.csv,2016,7.0,"RT exactly equals DA, so the error is identically zero.",s_e = 0 (error block degenerate); DA block is fine.
+05_identical_days.csv,2016,7.0,Every day is an exact copy of the same day (varies within the day).,Centered Z is all zeros (rank 0): nothing for the SVD to find.
+06_oscillation_square_wave.csv,2016,7.0,DA alternates +/-$1000 every hour; RT alternates +/-$1000 every 5 minutes.,Days identical again (rank 0); huge but perfectly regular swings.
+07_oscillation_growing.csv,2016,7.0,Sinusoidal DA/RT whose amplitude grows from $50 to $3000 over the week.,One dominant component (amplitude); strong non-stationarity across days.
+08_oscillation_rt_whipsaw.csv,2016,7.0,Normal DA; RT jumps randomly +/-$800 around DA every 5 minutes.,"Error is two-valued, not heavy-tailed; clipping removes nothing."
+09_divergence_constant_offset.csv,2016,7.0,RT is always exactly $500 above DA.,Error constant across days (-500): s_e = 0 after centering.
+10_divergence_anticorrelated.csv,2016,7.0,RT mirrors DA: high when DA is low and vice versa.,DA-RT correlation strongly negative; checks sign handling.
+11_divergence_independent.csv,2016,7.0,RT is uniform random noise unrelated to DA.,Near-zero DA-RT correlation; error block dominated by noise.
+12_divergence_evening_blowout.csv,2016,7.0,Every day RT exceeds DA by $1500 from 16:00-21:00 only.,Large but identical error each day: rank-deficient error block.
+13_single_spike_cap.csv,2016,7.0,"Normal week with one 5-minute RT spike at $10,000/MWh.","Spike falls above the 99th pct clip, goes to p_d and is resampled."
+14_frequent_spikes.csv,2016,7.0,5% of RT steps are spikes of -$500 or +$5000.,More spikes than the 1%/99% clip can absorb: spikes leak into the SVD.
+15_all_negative.csv,2016,7.0,All prices negative (around -$20 to -$40).,Should behave like baseline with flipped sign.
+16_huge_magnitude.csv,2016,7.0,"Baseline scaled by 100,000 (prices ~ $2-4 million/MWh).",Same results as baseline up to scale; checks numerical stability.
+17_tiny_magnitude.csv,2016,7.0,Baseline scaled by 1e-5 (prices ~ $0.0003/MWh). CSV rounds to 4 dp.,Rounding to 4 dp makes most values 0; near-degenerate blocks.
+18_regime_shift.csv,2016,7.0,Price level jumps 20x halfway through the week.,Two clusters of days; generated days may mix regimes oddly.
+19_random_walk.csv,2016,7.0,RT follows a random walk (no mean reversion); DA tracks its hourly value.,Non-stationary across days: the day-stationarity assumption is violated.
+20_single_day.csv,288,1.0,Only one day of data.,Cannot center/estimate covariance; stratum has < 2 days.
+21_two_days.csv,576,2.0,Only two days.,Rank 1 after centering; fewer days than n_neighbors.
+22_partial_day.csv,1966,6.826388888888889,Week of data with the last 50 rows missing (not a multiple of 288).,Should raise a clear ValueError on load.
+23_missing_values.csv,2016,7.0,NaNs in RT for 2.5 hours on day 3 and in DA for one hour on day 5.,NaNs propagate through means/SVD unless handled.
+24_da_not_hourly.csv,2016,7.0,DA changes every 5 minutes instead of being held for the hour.,Generator keeps only every 12th DA value; the rest is silently dropped.
+25_long_stable.csv,17280,60.0,60 days of baseline-like data.,Control for sample size: should be the best-behaved case.

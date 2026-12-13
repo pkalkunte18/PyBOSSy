@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pybossy"
+version = "0.1.0"
+description = "Python Battery Optimization, Sizing, and Synthetic Data Generation: 
+        plan a utility-scale battery for a specific energy market."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"                     # or whichever license you choose
+license-files = ["LICENSE"]
+authors = [{ name = "Prithvi Kalkunte" }]
+keywords = ["battery", "energy storage", "synthetic data", "optimization", "pyomo", "sizing"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "pyomo>=6.7", 
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6"]          # only test_scripts uses it
+dev  = ["pytest", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/pkalkunte18/PyBOSSy"
+Documentation = "https://github.com/pkalkunte18/PyBOSSy/blob/main/doc.md"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["test_data", "test_scripts"]
