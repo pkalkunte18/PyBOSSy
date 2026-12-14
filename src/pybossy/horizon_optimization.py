@@ -1,12 +1,12 @@
 """
-horizon_optimization.py -- choose the dispatch horizon for PyBOS.
+horizon_optimization.py -- choose the dispatch horizon for PyBOSSy.
 
 The package dispatches in consecutive horizons of ``battery.h`` steps, each
 starting at ``battery.einit`` and returning to it (``cyclic=True``).  This
 module asks which horizon length, inside the window an operator can actually
 see, earns the most real-time profit over a market's price history::
 
-    from pybos.horizon_optimization import optimize_horizon
+    from pybossy.horizon_optimization import optimize_horizon
 
     search = optimize_horizon(battery, market)                  # 24, 25, ..., 36 h
     search = optimize_horizon(battery, market, min_hours=24, max_hours=48,
@@ -58,7 +58,7 @@ costs depends on how long the horizon is.  The two are operating choices of
 the same kind, judged the same way, so :func:`optimize_horizon_einit` searches
 them together::
 
-    from pybos.horizon_optimization import optimize_horizon_einit
+    from pybossy.horizon_optimization import optimize_horizon_einit
 
     search = optimize_horizon_einit(battery, market)               # grid
     search = optimize_horizon_einit(battery, market, method="alternate")
@@ -82,7 +82,7 @@ To keep the horizon and choose only the starting energy, use
 :func:`optimize_einit`, which holds the horizon at ``battery.h`` (one day for
 a default battery) and tries a finer SOC grid::
 
-    from pybos.horizon_optimization import optimize_einit
+    from pybossy.horizon_optimization import optimize_einit
 
     search = optimize_einit(battery, market)          # 10, 20, ..., 90 % at battery.h
     search.best_soc, search.best_einit, search.best_battery
@@ -107,9 +107,9 @@ from typing import Any, Optional
 import numpy as np
 
 if __package__:
-    try:                                   # pybos/horizon_optimization.py
+    try:                                   # pybossy/horizon_optimization.py
         from .Dispatch import dispatch
-    except ImportError:                    # pybos/Dispatch/horizon_optimization.py
+    except ImportError:                    # pybossy/Dispatch/horizon_optimization.py
         from . import dispatch
 else:  # pragma: no cover - a flat folder of scripts
     import dispatch

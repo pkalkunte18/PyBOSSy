@@ -1,12 +1,12 @@
 """
-The PyBOS dispatch models.
+The PyBOSSy dispatch models.
 
 Each ``d_*`` module solves the same arbitrage problem with a different
 treatment of charge/discharge exclusivity, and every one has the same entry
 point, ``run(battery, market, ...)``.  The shared machinery -- inputs,
 solvers, results, backtests -- is in :mod:`.dispatch`.
 
-    from pybos.Dispatch import dispatch, d_relaxLP
+    from pybossy.Dispatch import dispatch, d_relaxLP
 
     d_relaxLP.run(battery, market)                 # one horizon
     dispatch.run("milp", battery, market)          # the same, by name

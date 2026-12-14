@@ -1,4 +1,4 @@
-"""Battery object for PyBOS.
+"""Battery object for PyBOSSy.
 
 Energy-reservoir (ERM) representation of a single utility-scale battery.
 The object owns the physical specs and the time discretization; it does not

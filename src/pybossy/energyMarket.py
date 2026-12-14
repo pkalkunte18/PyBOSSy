@@ -1,5 +1,5 @@
 """
-energyMarket.py -- the Energy Market object for PyBOS.
+energyMarket.py -- the Energy Market object for PyBOSSy.
 
 Holds one location's price history and hands the dispatch and sizing code the
 two series they need::

@@ -1,5 +1,5 @@
 """
-synthetic.py -- synthetic day-ahead / real-time price days for PyBOS.
+synthetic.py -- synthetic day-ahead / real-time price days for PyBOSSy.
 
 Generates new days of paired day-ahead (DA) and real-time (RT) prices that
 share the distribution, intraday shapes and DA-RT dependence of a real
@@ -7,8 +7,8 @@ share the distribution, intraday shapes and DA-RT dependence of a real
 so everything downstream -- dispatch, backtests, sizing -- runs on them
 unchanged::
 
-    from pybos import EnergyMarket
-    from pybos.synthetic import JointSVDGenerator
+    from pybossy import EnergyMarket
+    from pybossy.synthetic import JointSVDGenerator
 
     ak24 = EnergyMarket.from_csv("ak_hub_2024.csv", dt=1/12)
     gen = JointSVDGenerator(seed=0).fit(ak24)
@@ -201,7 +201,7 @@ class JointSVDGenerator:
     @classmethod
     def from_csv(cls, path: str, dt: float = 1 / 12,
                  **kwargs: Any) -> "JointSVDGenerator":
-        """Build and fit a generator from a PyBOS-style price CSV.
+        """Build and fit a generator from a PyBOSSy-style price CSV.
 
         ``dt`` defaults to 5-minute data; keyword arguments are generator
         settings.  Equivalent to ``JointSVDGenerator(**kwargs).fit(

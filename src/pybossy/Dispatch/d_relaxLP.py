@@ -8,7 +8,7 @@ can do.  When that happens the modelled state of energy is a *lower* bound on
 the true one, so the plan risks overcharging -- the result reports how many
 intervals were affected instead of leaving it to be discovered downstream.
 
-    from pybos.Dispatch import d_relaxLP
+    from pybossy.Dispatch import d_relaxLP
     result = d_relaxLP.run(battery, market)        # first horizon of the market
     battery.models["relaxLP"] is result
     result.marginal_energy, result.marginal_power  # what sizing reads

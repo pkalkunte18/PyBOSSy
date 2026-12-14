@@ -1,6 +1,6 @@
 """
-Shared machinery for the PyBOS dispatch models.
-===============================================
+Shared machinery for the PyBOSSy dispatch models.
+=================================================
 
 The ``d_*.py`` modules differ only in how they handle the exclusivity of
 charge and discharge.  Everything else -- reading the battery and market,
@@ -8,7 +8,7 @@ the energy balance, solver selection, result extraction, the marginal values
 the sizing code reads, and walking a long market day by day -- lives here, so a
 fix lands once instead of six times.
 
-Every model takes the two PyBOS objects::
+Every model takes the two PyBOSSy objects::
 
     result = d_relaxLP.run(battery, market)               # first horizon
     result = d_relaxLP.run(battery, market, start=288)    # from step 288

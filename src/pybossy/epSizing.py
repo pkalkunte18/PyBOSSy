@@ -5,7 +5,7 @@ Usage
 -----
 One call, with the battery and market objects::
 
-    from pybos import Battery, EnergyMarket, epSizing
+    from pybossy import Battery, EnergyMarket, epSizing
 
     market = EnergyMarket.from_csv("ak_hub_2025.csv", dt=1/12)
     batt = Battery.from_duration(pmax=10, duration=2)
