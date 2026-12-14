@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pybossy"
-version = "0.1.0"
+version = "0.1.1"
 description = "Python Battery Optimization, Sizing, and Synthetic Data Generation: plan a utility-scale battery for a specific energy market."
 readme = "README.md"
 requires-python = ">=3.10"
