@@ -14,17 +14,11 @@ PyBOSSy takes a market's day-ahead and real-time price history and answers three
 pip install pybossy
 ```
 
-This installs NumPy, pandas, Pyomo and the HiGHS solver, which is enough for every linear and mixed-integer model. The two nonlinear models (`nlp`, `warmNLP`) also need Ipopt, which isn't on PyPI:
-
-```bash
-conda install -c conda-forge ipopt
-```
-
-To see which solvers Pyomo can find:
+This installs NumPy, pandas, and Pyomo. Solvers are your own choice to install as you'd like. To see which solvers Pyomo can find:
 
 ```python
 import pybossy
-pybossy.available_solvers()        # e.g. ['appsi_highs', 'highs']
+pybossy.available_solvers()   
 ```
 
 Requires Python 3.10 or newer.
@@ -34,7 +28,7 @@ Requires Python 3.10 or newer.
 ```python
 import pybossy
 
-pybossy.set_default_solver("appsi_highs")    # use the solver installed with the package
+pybossy.set_default_solver("appsi_highs")  
 
 # Load a market: 5-minute day-ahead and real-time prices
 market = pybossy.EnergyMarket.from_csv("ak_hub_2025.csv", dt=1/12)
@@ -67,11 +61,7 @@ The CSV needs a timestamp column plus day-ahead and real-time price columns. Col
 
 ## Documentation
 
-Full reference for every class, function and option: [doc.md](doc.md).
-
-## Citation
-
-If you use PyBOSSy in academic work, please cite the project. *(Add the citation for the proposal or paper here.)*
+Full reference for every class, function and option: [doc.md](doc.md). 
 
 ## License
 
